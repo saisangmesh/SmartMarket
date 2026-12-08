@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketMate AI — Affordable Marketing Assistant for Small Businesses</title>
+  <meta name="description" content="MarketMate AI helps small local businesses create captions, plan campaigns, find customer groups, and compare margin-safe offers in one simple workspace.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary workspace navigation">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">MM</div>
+        <div>
+          <span class="brand-name">MarketMate AI</span>
+          <span class="brand-sub">Small Business Studio</span>
+        </div>
+      </div>
+
+      <nav aria-label="Main sections">
+        <ul class="nav-list" id="nav-list">
+          <li>
+            <button type="button" class="nav-btn is-active" data-view="overview" aria-current="page">
+              <span class="nav-step" aria-hidden="true">1</span>
+              <span>Overview &amp; Journey</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="business">
+              <span class="nav-step" aria-hidden="true">2</span>
+              <span>Business &amp; Products</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="content">
+              <span class="nav-step" aria-hidden="true">3</span>
+              <span>Content Studio</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="audiences">
+              <span class="nav-step" aria-hidden="true">4</span>
+              <span>Audiences &amp; Offers</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="campaigns">
+              <span class="nav-step" aria-hidden="true">5</span>
+              <span>Campaign Planner</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="analytics">
+              <span class="nav-step" aria-hidden="true">6</span>
+              <span>Analytics &amp; Insights</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="model">
+              <span class="nav-step" aria-hidden="true">7</span>
+              <span>Value &amp; Pricing</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-pill" id="sidebar-engine-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="sidebar-engine-text">Loading engine...</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm btn-full" id="btn-reset-demo">
+          Restore Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <div class="workspace-column">
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <p class="eyebrow" id="topbar-business-meta">Loading business...</p>
+          <h1 class="page-title" id="topbar-view-title">Overview &amp; Owner Journey</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-demo" id="topbar-ai-badge">Demo Mode</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-quick-content">
+            Quick Create Post
+          </button>
+        </div>
+      </header>
+
+      <div id="live-status" class="toast-region" role="status" aria-live="polite"></div>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="loading-state" class="card loading-card">
+          <p>Loading your MarketMate AI workspace...</p>
+        </div>
+
+        <div id="error-state" class="card error-banner hidden" role="alert">
+          <p id="global-error-text"></p>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-retry-load">Retry</button>
+        </div>
+
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="view-section hidden" aria-labelledby="overview-heading">
+          <h2 id="overview-heading" class="sr-only">Workspace Overview and Guided Journey</h2>
+
+          <div class="hero-summary card">
+            <div class="hero-copy">
+              <span class="badge badge-accent" id="overview-category-badge">Cafe &amp; Bakery</span>
+              <h3 class="hero-business-name" id="overview-business-name">Roast &amp; Crumb</h3>
+              <p class="hero-tagline" id="overview-tagline"></p>
+              <p class="muted-meta" id="overview-location-budget"></p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-secondary" data-jump="business">Edit Profile &amp; Products</button>
+              <button type="button" class="btn btn-primary" data-jump="campaigns">Plan a Campaign</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" aria-label="Workspace summary metrics">
+            <article class="kpi-card">
+              <span class="kpi-label">Catalog Items</span>
+              <strong class="kpi-value" id="kpi-products">0</strong>
+              <span class="kpi-note">Products &amp; services ready to promote</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Campaigns</span>
+              <strong class="kpi-value" id="kpi-campaigns">0</strong>
+              <span class="kpi-note" id="kpi-campaigns-sub">Active &amp; planned</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Sample Revenue <span class="badge badge-sample">Sample Data</span></span>
+              <strong class="kpi-value" id="kpi-revenue">$0</strong>
+              <span class="kpi-note" id="kpi-redemptions-sub">0 sample redemptions</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Growth Insights</span>
+              <strong class="kpi-value" id="kpi-suggestions">0</strong>
+              <span class="kpi-note">Actionable tips from results</span>
+            </article>
+          </div>
+
+          <div class="two-col-grid">
+            <section class="card" aria-labelledby="journey-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="journey-title">End-to-End Owner Journey</h3>
+                  <p class="card-subtitle">Follow these 5 steps to go from setup to measurable local growth.</p>
+                </div>
+                <span class="badge badge-neutral" id="journey-progress-badge">0/5 complete</span>
+              </div>
+              <ol class="journey-list" id="journey-list"></ol>
+            </section>
+
+            <section class="card" aria-labelledby="quick-insight-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="quick-insight-title">Top Improvement Opportunity</h3>
+                  <p class="card-subtitle">Based on current sample campaign metrics</p>
+                </div>
+                <span class="badge badge-sample">Sample</span>
+              </div>
+              <div id="overview-top-suggestion" class="stack-sm"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 2: BUSINESS & PRODUCTS -->
+        <section id="view-business" class="view-section hidden" aria-labelledby="business-heading">
+          <h2 id="business-heading" class="sr-only">Business Profile and Product Catalog</h2>
+
+          <div class="two-col-grid">
+            <section class="card" aria-labelledby="biz-form-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="biz-form-title">1. Business Profile</h3>
+                  <p class="card-subtitle">Tailors every caption, audience tip, and promo offer to your shop.</p>
+                </div>
+              </div>
+              <form id="business-form" class="form-grid" novalidate>
+                <div class="field-group">
+                  <label for="biz-name">Business Name <span aria-hidden="true">*</span></label>
+                  <input id="biz-name" name="name" type="text" required minlength="2" maxlength="90">
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="biz-category">Business Category <span aria-hidden="true">*</span></label>
+                    <select id="biz-category" name="category" required></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="biz-voice">Brand Voice <span aria-hidden="true">*</span></label>
+                    <select id="biz-voice" name="brand_voice" required></select>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="biz-location">Neighborhood / City <span aria-hidden="true">*</span></label>
+                    <input id="biz-location" name="location" type="text" required minlength="2" maxlength="90">
+                  </div>
+                  <div class="field-group">
+                    <label for="biz-budget">Monthly Promo Budget ($)</label>
+                    <input id="biz-budget" name="monthly_budget" type="number" min="0" max="50000" step="1">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="biz-target-area">Target Local Area <span aria-hidden="true">*</span></label>
+                  <input id="biz-target-area" name="target_area" type="text" required minlength="2" maxlength="120">
+                </div>
+
+                <div class="field-group">
+                  <label for="biz-tagline">Tagline / Hook <span aria-hidden="true">*</span></label>
+                  <input id="biz-tagline" name="tagline" type="text" required minlength="3" maxlength="140">
+                </div>
+
+                <div class="field-group">
+                  <label for="biz-description">Short Story / Description</label>
+                  <textarea id="biz-description" name="description" rows="3" maxlength="400"></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="btn-save-business">Save Business Profile</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="product-form-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="product-form-title">2. Add or Edit Product / Service</h3>
+                  <p class="card-subtitle">Include unit cost (optional) to unlock margin-safe discount advice.</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-cancel-product-edit">Cancel Edit</button>
+              </div>
+              <form id="product-form" class="form-grid" novalidate>
+                <input type="hidden" id="prod-id" value="">
+
+                <div class="field-group">
+                  <label for="prod-name">Product or Service Name <span aria-hidden="true">*</span></label>
+                  <input id="prod-name" name="name" type="text" required minlength="2" maxlength="90" placeholder="e.g., Cinnamon Brioche Box">
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="prod-category">Category <span aria-hidden="true">*</span></label>
+                    <input id="prod-category" name="category" type="text" required minlength="2" maxlength="50" placeholder="e.g., Morning Special">
+                  </div>
+                  <div class="field-group">
+                    <label for="prod-price">Selling Price ($) <span aria-hidden="true">*</span></label>
+                    <input id="prod-price" name="price" type="number" required min="0.01" max="100000" step="0.01">
+                  </div>
+                  <div class="field-group">
+                    <label for="prod-cost">Unit Cost ($)</label>
+                    <input id="prod-cost" name="cost" type="number" min="0" max="100000" step="0.01" placeholder="Optional">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="prod-points">Key Selling Points <span aria-hidden="true">*</span></label>
+                  <textarea id="prod-points" name="selling_points" rows="2" required minlength="4" maxlength="240" placeholder="What makes neighbors love it?"></textarea>
+                </div>
+
+                <div class="field-row align-end">
+                  <div class="field-group">
+                    <label for="prod-occasion">Best Time / Occasion <span aria-hidden="true">*</span></label>
+                    <input id="prod-occasion" name="ideal_occasion" type="text" required minlength="2" maxlength="120" placeholder="e.g., Weekday mornings 7–10 AM">
+                  </div>
+                  <label class="checkbox-label" for="prod-stock">
+                    <input id="prod-stock" name="in_stock" type="checkbox" checked>
+                    <span>Currently available</span>
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="btn-save-product">Add Product / Service</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <section class="card" aria-labelledby="catalog-title">
+            <div class="card-header">
+              <div>
+                <h3 id="catalog-title">Your Products &amp; Services</h3>
+                <p class="card-subtitle">Select any item to draft social posts, edit details, or build a campaign.</p>
+              </div>
+              <span class="badge badge-neutral" id="catalog-count-badge">0 items</span>
+            </div>
+            <div id="products-list" class="cards-grid"></div>
+          </section>
+        </section>
+
+        <!-- VIEW 3: CONTENT STUDIO -->
+        <section id="view-content" class="view-section hidden" aria-labelledby="content-heading">
+          <h2 id="content-heading" class="sr-only">Social Captions and Promotional Content Studio</h2>
+
+          <div class="notice-banner" id="ai-mode-banner">
+            <strong>AI Engine Transparency:</strong>
+            <span id="ai-mode-description"></span>
+          </div>
+
+          <div class="two-col-grid">
+            <section class="card" aria-labelledby="content-gen-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="content-gen-title">Generate Social &amp; Promo Content</h3>
+                  <p class="card-subtitle">Tailored to your business voice, location, and selected offer.</p>
+                </div>
+              </div>
+              <form id="content-form" class="form-grid" novalidate>
+                <div class="field-group">
+                  <label for="content-product">Product or Service <span aria-hidden="true">*</span></label>
+                  <select id="content-product" name="product_id" required></select>
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="content-platform">Channel / Platform <span aria-hidden="true">*</span></label>
+                    <select id="content-platform" name="platform" required></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="content-goal">Campaign Goal <span aria-hidden="true">*</span></label>
+                    <select id="content-goal" name="goal" required></select>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="content-tone">Copy Tone <span aria-hidden="true">*</span></label>
+                    <select id="content-tone" name="tone" required></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="content-offer">Offer or Promo Note (Optional)</label>
+                    <input id="content-offer" name="offer_highlight" type="text" maxlength="120" placeholder="e.g., Save $1.50 before 10 AM">
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="btn-generate-content">Generate Promotional Copy</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="content-preview-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="content-preview-title">Latest Generated Draft</h3>
+                  <p class="card-subtitle" id="content-preview-meta">Select options and click Generate.</p>
+                </div>
+              </div>
+              <div id="latest-content-preview" class="stack-md"></div>
+            </section>
+          </div>
+
+          <section class="card" aria-labelledby="content-library-title">
+            <div class="card-header">
+              <div>
+                <h3 id="content-library-title">Saved Promotional Copy Library</h3>
+                <p class="card-subtitle">Copy ready-to-paste captions, hashtags, or WhatsApp messages anytime.</p>
+              </div>
+            </div>
+            <div id="content-library-list" class="cards-grid"></div>
+          </section>
+        </section>
+
+        <!-- VIEW 4: AUDIENCES & OFFERS -->
+        <section id="view-audiences" class="view-section hidden" aria-labelledby="audiences-heading">
+          <h2 id="audiences-heading" class="sr-only">Potential Customer Groups and Promotional Offers</h2>
+
+          <section class="card" aria-labelledby="segments-title">
+            <div class="card-header">
+              <div>
+                <h3 id="segments-title">Recommended Local Customer Groups</h3>
+                <p class="card-subtitle">Identified from your business type, neighborhood, and product catalog.</p>
+              </div>
+            </div>
+            <div id="audience-cards" class="cards-grid"></div>
+          </section>
+
+          <section class="card" aria-labelledby="offers-title">
+            <div class="card-header">
+              <div>
+                <h3 id="offers-title">Recommended Promotional Offers &amp; Margin Guardrails</h3>
+                <p class="card-subtitle">Designed to lift traffic and basket size without hurting unit profit.</p>
+              </div>
+            </div>
+            <div id="offer-cards" class="cards-grid"></div>
+          </section>
+        </section>
+
+        <!-- VIEW 5: CAMPAIGN PLANNER -->
+        <section id="view-campaigns" class="view-section hidden" aria-labelledby="campaigns-heading">
+          <h2 id="campaigns-heading" class="sr-only">Marketing Campaign Planner</h2>
+
+          <div class="two-col-grid">
+            <section class="card" aria-labelledby="campaign-form-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="campaign-form-title">Plan a Marketing Campaign</h3>
+                  <p class="card-subtitle">Connect a product, audience segment, offer, and launch checklist.</p>
+                </div>
+              </div>
+              <form id="campaign-form" class="form-grid" novalidate>
+                <div class="field-group">
+                  <label for="camp-title">Campaign Name <span aria-hidden="true">*</span></label>
+                  <input id="camp-title" name="title" type="text" required minlength="3" maxlength="100" placeholder="e.g., Weekend Bread Pre-Order">
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="camp-product">Product / Service <span aria-hidden="true">*</span></label>
+                    <select id="camp-product" name="product_id" required></select>
+                  </div>
+                  <div class="field-group">
+                    <label for="camp-channel">Primary Channel <span aria-hidden="true">*</span></label>
+                    <select id="camp-channel" name="channel" required></select>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="camp-audience">Target Customer Group <span aria-hidden="true">*</span></label>
+                    <input id="camp-audience" name="audience_name" type="text" required minlength="2" maxlength="90" list="audience-suggestions-list">
+                    <datalist id="audience-suggestions-list"></datalist>
+                  </div>
+                  <div class="field-group">
+                    <label for="camp-goal">Goal <span aria-hidden="true">*</span></label>
+                    <select id="camp-goal" name="goal" required></select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="camp-offer">Promotional Offer or Angle <span aria-hidden="true">*</span></label>
+                  <input id="camp-offer" name="offer_title" type="text" required minlength="2" maxlength="120" placeholder="e.g., Buy 2 loaves for $13">
+                </div>
+
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="camp-start">Start Date <span aria-hidden="true">*</span></label>
+                    <input id="camp-start" name="start_date" type="date" required>
+                  </div>
+                  <div class="field-group">
+                    <label for="camp-end">End Date <span aria-hidden="true">*</span></label>
+                    <input id="camp-end" name="end_date" type="date" required>
+                  </div>
+                  <div class="field-group">
+                    <label for="camp-budget">Budget ($)</label>
+                    <input id="camp-budget" name="budget" type="number" min="0" max="50000" step="1" value="30">
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="btn-create-campaign">Create Campaign Plan</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="campaign-tips-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="campaign-tips-title">Small-Budget Execution Guide</h3>
+                  <p class="card-subtitle">Practical habits that outperform big ad budgets locally.</p>
+                </div>
+              </div>
+              <ul class="plain-list">
+                <li><strong>Keep one clear offer per campaign:</strong> Neighbors remember "Morning Bun + Cold Brew $8.50" faster than multi-tier rules.</li>
+                <li><strong>Pair digital posts with counter signage:</strong> A small chalkboard or QR card converts walk-by traffic at zero extra cost.</li>
+                <li><strong>Use checklists to stay consistent:</strong> MarketMate auto-creates a 4-step launch checklist for every campaign you plan.</li>
+              </ul>
+            </section>
+          </div>
+
+          <section class="card" aria-labelledby="campaigns-list-title">
+            <div class="card-header">
+              <div>
+                <h3 id="campaigns-list-title">Your Planned &amp; Active Campaigns</h3>
+                <p class="card-subtitle">Update status or check off launch tasks as you execute.</p>
+              </div>
+            </div>
+            <div id="campaigns-list" class="stack-md"></div>
+          </section>
+        </section>
+
+        <!-- VIEW 6: ANALYTICS & INSIGHTS -->
+        <section id="view-analytics" class="view-section hidden" aria-labelledby="analytics-heading">
+          <h2 id="analytics-heading" class="sr-only">Marketing Performance Analytics and Improvement Suggestions</h2>
+
+          <div class="notice-banner notice-sample" id="sample-analytics-banner">
+            <span class="badge badge-sample">Sample Demo Analytics</span>
+            <span id="sample-analytics-notice"></span>
+          </div>
+
+          <div class="kpi-grid" id="analytics-kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Sample Views</span>
+              <strong class="kpi-value" id="an-impressions">0</strong>
+              <span class="kpi-note">Across tracked demo campaigns</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Sample Clicks &amp; CTR</span>
+              <strong class="kpi-value" id="an-clicks">0</strong>
+              <span class="kpi-note" id="an-ctr-note">0% click-through rate</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Offer Redemptions</span>
+              <strong class="kpi-value" id="an-redemptions">0</strong>
+              <span class="kpi-note" id="an-conv-note">0% click-to-redemption</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Sample Revenue &amp; Return</span>
+              <strong class="kpi-value" id="an-revenue">$0</strong>
+              <span class="kpi-note" id="an-roas-note">0x sample return on budget</span>
+            </article>
+          </div>
+
+          <div class="two-col-grid">
+            <section class="card" aria-labelledby="chart-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="chart-title">Sample Performance by Channel</h3>
+                  <p class="card-subtitle">Comparing sample clicks vs. offer redemptions (illustrative demo data)</p>
+                </div>
+                <span class="badge badge-sample">Sample</span>
+              </div>
+              <div id="channel-chart-container" class="chart-box"></div>
+            </section>
+
+            <section class="card" aria-labelledby="suggestions-title">
+              <div class="card-header">
+                <div>
+                  <h3 id="suggestions-title">Improvement Suggestions Based on Results</h3>
+                  <p class="card-subtitle">Diagnostic actions computed from your campaign metrics.</p>
+                </div>
+              </div>
+              <div id="suggestions-list" class="stack-sm"></div>
+            </section>
+          </div>
+
+          <section class="card" aria-labelledby="campaign-metrics-table-title">
+            <div class="card-header">
+              <div>
+                <h3 id="campaign-metrics-table-title">Campaign Breakdown &amp; Sample Metric Simulator</h3>
+                <p class="card-subtitle">Inspect per-campaign performance or update sample numbers to test how improvement suggestions react.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Campaign</th>
+                    <th scope="col">Channel</th>
+                    <th scope="col">Views</th>
+                    <th scope="col">Clicks (CTR)</th>
+                    <th scope="col">Redemptions</th>
+                    <th scope="col">Sample Revenue</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-table-body"></tbody>
+              </table>
+            </div>
+
+            <form id="metrics-sim-form" class="sim-panel hidden" aria-labelledby="sim-panel-title">
+              <div class="sim-header">
+                <h4 id="sim-panel-title">Adjust Sample Metrics</h4>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-close-sim">Close</button>
+              </div>
+              <input type="hidden" id="sim-campaign-id">
+              <p class="muted-meta" id="sim-campaign-label"></p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="sim-impressions">Sample Views</label>
+                  <input id="sim-impressions" type="number" min="0" max="10000000" required>
+                </div>
+                <div class="field-group">
+                  <label for="sim-clicks">Sample Clicks</label>
+                  <input id="sim-clicks" type="number" min="0" max="10000000" required>
+                </div>
+                <div class="field-group">
+                  <label for="sim-redemptions">Redemptions</label>
+                  <input id="sim-redemptions" type="number" min="0" max="1000000" required>
+                </div>
+                <div class="field-group">
+                  <label for="sim-revenue">Sample Revenue ($)</label>
+                  <input id="sim-revenue" type="number" min="0" max="10000000" step="0.01" required>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Update Sample Metrics &amp; Recalculate Insights</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <!-- VIEW 7: VALUE, COMPETITORS & REVENUE MODEL -->
+        <section id="view-model" class="view-section hidden" aria-labelledby="model-heading">
+          <h2 id="model-heading" class="sr-only">Small Business Value, Competitor Comparison, and Revenue Model</h2>
+
+          <section class="card" aria-labelledby="benefits-title">
+            <div class="card-header">
+              <div>
+                <h3 id="benefits-title">How MarketMate AI Benefits Small Businesses</h3>
+                <p class="card-subtitle">Built for local cafes, shops, restaurants, and home-based makers without dedicated marketing teams.</p>
+              </div>
+            </div>
+            <div class="cards-grid">
+              <article class="mini-card">
+                <h4>Saves 5+ Hours a Week</h4>
+                <p>Replaces blank-page stress with ready-to-post captions, WhatsApp messages, and checklists tied to your real catalog.</p>
+              </article>
+              <article class="mini-card">
+                <h4>Protects Thin Margins</h4>
+                <p>Recommends bundles, slow-hour offers, and bonus perks using unit cost guardrails rather than reckless flat discounts.</p>
+              </article>
+              <article class="mini-card">
+                <h4>Zero Jargon Analytics</h4>
+                <p>Translates clicks and redemptions into plain-English next steps any owner can act on in two minutes.</p>
+              </article>
+              <article class="mini-card">
+                <h4>Affordable from Day One</h4>
+                <p>Starts free for solo &amp; home-based sellers and scales predictably without long-term agency retainers.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="competitor-title">
+            <div class="card-header">
+              <div>
+                <h3 id="competitor-title">Simple Competitor Comparison</h3>
+                <p class="card-subtitle">Illustrative product positioning, not independently sourced market research. Verify vendor claims and prices before external use.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Criteria</th>
+                    <th scope="col">MarketMate AI</th>
+                    <th scope="col">Generic AI Chatbots</th>
+                    <th scope="col">Enterprise Suites</th>
+                    <th scope="col">Local Agencies</th>
+                  </tr>
+                </thead>
+                <tbody id="competitor-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="pricing-title">
+            <div class="card-header">
+              <div>
+                <h3 id="pricing-title">Plausible Revenue Model &amp; Growth Path</h3>
+                <p class="card-subtitle">Proposed demo tiers only; subscriptions, billing, and plan limits are not implemented.</p>
+              </div>
+            </div>
+            <div id="revenue-tiers-grid" class="cards-grid"></div>
+            <div class="growth-roadmap" id="growth-roadmap-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
