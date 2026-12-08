@@ -1,1 +1,4 @@
 3.12
+gunicorn
+pandas
+python-dotenv
